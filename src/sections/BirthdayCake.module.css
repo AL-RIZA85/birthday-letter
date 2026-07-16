@@ -1,0 +1,275 @@
+.section {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--gold-pale) 100%);
+}
+
+.eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--rose-light);
+  letter-spacing: 0.12em;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* ── Scene ── */
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 0 auto;
+  max-width: 380px;
+}
+
+/* ── Candles row ── */
+.candlesRow {
+  display: flex;
+  gap: clamp(16px, 4vw, 28px);
+  align-items: flex-end;
+  margin-bottom: -4px;
+  z-index: 2;
+}
+
+.candleWrap {
+  position: relative;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  transition: transform 0.2s;
+}
+
+.candleWrap:not(:disabled):hover {
+  transform: translateY(-4px);
+}
+
+/* Flame */
+.flame {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 22px;
+}
+
+.flameInner {
+  display: block;
+  width: 14px;
+  height: 22px;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    #fff176 0%,
+    #ffb300 40%,
+    #e65100 75%,
+    transparent 100%
+  );
+  border-radius: 50% 50% 40% 40%;
+  animation: flameFlicker 0.4s ease-in-out infinite alternate;
+  box-shadow: 0 0 8px 4px rgba(255, 180, 0, 0.5);
+}
+
+@keyframes flameFlicker {
+  from { transform: scaleX(1) scaleY(1) rotate(-2deg); }
+  to   { transform: scaleX(0.85) scaleY(1.1) rotate(2deg); }
+}
+
+/* Smoke */
+.smoke {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 12px;
+  background: rgba(180, 160, 150, 0.6);
+  border-radius: 50%;
+  filter: blur(4px);
+}
+
+/* Candle body */
+.candleBody {
+  width: 14px;
+  height: clamp(36px, 8vw, 52px);
+  background: linear-gradient(
+    90deg,
+    hsl(calc(var(--hue) * 1deg + 340deg), 60%, 80%) 0%,
+    hsl(calc(var(--hue) * 1deg + 340deg), 60%, 65%) 50%,
+    hsl(calc(var(--hue) * 1deg + 340deg), 60%, 75%) 100%
+  );
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: inset -2px 0 4px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.candleBody::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 8px;
+  background: #5a3a2a;
+  border-radius: 2px;
+}
+
+/* Blown state */
+.candleBlown .candleBody {
+  opacity: 0.6;
+  filter: grayscale(0.3);
+}
+
+/* ── Cake ── */
+.cake {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  transition: filter 0.8s ease;
+}
+
+.cakeGlow {
+  filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.7));
+}
+
+.cakeTier1 {
+  width: clamp(180px, 45vw, 240px);
+  height: clamp(50px, 12vw, 70px);
+  background: linear-gradient(
+    160deg,
+    #fce8f3 0%,
+    #f9d0e8 50%,
+    #f0c0db 100%
+  );
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -4px 12px rgba(190, 89, 133, 0.18), inset 0 1px 0 rgba(255,255,255,0.6);
+  border-top: 3px solid rgba(190, 89, 133, 0.25);
+}
+
+.cakeTier2 {
+  width: clamp(220px, 56vw, 300px);
+  height: clamp(64px, 15vw, 88px);
+  background: linear-gradient(
+    160deg,
+    #f8d0e8 0%,
+    #f4bcd8 50%,
+    #ebb0ce 100%
+  );
+  border-radius: 0 0 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(190, 89, 133, 0.22), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+.cakeDeco {
+  font-family: var(--font-handwriting);
+  font-size: clamp(0.7rem, 1.8vw, 0.95rem);
+  color: rgba(155, 69, 108, 0.85);
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.plate {
+  width: clamp(240px, 62vw, 330px);
+  height: clamp(14px, 3.5vw, 20px);
+  background: linear-gradient(
+    160deg,
+    rgba(255,255,255,0.8) 0%,
+    rgba(240,220,230,0.9) 100%
+  );
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  box-shadow: 0 6px 20px rgba(190, 89, 133, 0.2);
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.micBtn {
+  opacity: 1 !important;
+  animation: none !important;
+  background: linear-gradient(135deg, var(--rose-light), var(--rose)) !important;
+}
+
+.micActive {
+  background: linear-gradient(135deg, #a0522d, #8b3a3a) !important;
+  animation: micPulse 1s ease-in-out infinite !important;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(190, 89, 133, 0.5); }
+  50%       { box-shadow: 0 0 0 12px rgba(190, 89, 133, 0); }
+}
+
+.blowAllBtn,
+.resetBtn {
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+.micDenied {
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  color: var(--rose-light);
+  text-align: center;
+  width: 100%;
+}
+
+/* ── Celebration banner ── */
+.banner {
+  margin-top: 32px;
+  padding: 24px 40px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(190, 89, 133, 0.2);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(190, 89, 133, 0.18);
+}
+
+.bannerText {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-style: italic;
+  color: var(--rose-deep);
+  margin: 0 0 8px;
+}
+
+.bannerSub {
+  font-family: var(--font-script);
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--rose-light);
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 430px) {
+  .candleBody { width: 11px; }
+  .cakeTier1 { width: 170px; }
+  .cakeTier2 { width: 210px; }
+  .plate     { width: 230px; }
+  .controls  { gap: 8px; }
+  .banner    { padding: 18px 20px; margin-top: 20px; }
+  .bannerText { font-size: 1.3rem; }
+  .bannerSub  { font-size: 0.9rem; }
+}
+
+@media (max-width: 375px) {
+  .cakeTier1 { width: 155px; }
+  .cakeTier2 { width: 190px; }
+  .plate     { width: 210px; }
+  .candlesRow { gap: 12px; }
+}

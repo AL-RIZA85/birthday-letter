@@ -1,0 +1,126 @@
+.section {
+  background: linear-gradient(180deg, var(--rose-pale) 0%, var(--cream) 100%);
+}
+
+.eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--rose-light);
+  letter-spacing: 0.12em;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* ── Balloon field ── */
+.field {
+  position: relative;
+  min-height: 340px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* ── Single balloon ── */
+.balloon {
+  position: absolute;
+  background: none;
+  border: none;
+  padding: 0;
+  bottom: 0;
+  animation: balloonFloat ease-in-out infinite alternate;
+  transition: filter 0.2s;
+}
+
+.balloon:hover {
+  filter: brightness(1.1) drop-shadow(0 0 10px var(--color));
+  transform: scale(1.08);
+}
+
+.balloonSvg {
+  width: clamp(44px, 9vw, 64px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.14));
+}
+
+@keyframes balloonFloat {
+  from { transform: translateY(0) rotate(-3deg); }
+  to   { transform: translateY(-24px) rotate(3deg); }
+}
+
+/* ── All popped state ── */
+.allPopped {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+  width: 100%;
+}
+
+.allPoppedText {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-style: italic;
+  color: var(--rose-deep);
+  text-align: center;
+  margin: 0;
+}
+
+.resetBtn {
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+/* ── Wish toast ── */
+.wishToast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(190, 89, 133, 0.2);
+  border-radius: 50px;
+  box-shadow: 0 8px 28px rgba(190, 89, 133, 0.18);
+  max-width: min(90vw, 460px);
+}
+
+.toastIcon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.toastText {
+  font-family: var(--font-handwriting);
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: var(--rose-deep);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ── Responsive ── */
+@media (max-width: 430px) {
+  .field { min-height: 260px; }
+  .balloonSvg { width: 36px; }
+  .wishToast {
+    bottom: 72px;
+    padding: 11px 16px;
+    gap: 8px;
+    max-width: 92vw;
+  }
+  .toastText { font-size: 0.88rem; }
+  .toastIcon { font-size: 1.1rem; }
+}
+
+@media (max-width: 375px) {
+  .field { min-height: 230px; }
+  .balloonSvg { width: 32px; }
+  .wishToast { bottom: 64px; }
+}

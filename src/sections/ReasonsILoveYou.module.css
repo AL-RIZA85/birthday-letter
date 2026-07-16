@@ -1,0 +1,140 @@
+.section {
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--rose-blush) 100%);
+}
+
+.eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--rose-light);
+  letter-spacing: 0.12em;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+/* ── Card wrapper (for float animation) ── */
+.cardWrapper {
+  height: 180px;
+  animation: cardFloat ease-in-out infinite alternate;
+}
+
+@keyframes cardFloat {
+  from { transform: translateY(0px) rotate(-1deg); }
+  to   { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* ── Flip card container ── */
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  border-radius: 16px;
+  outline: none;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* ── Card face (shared) ── */
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-shadow: 0 8px 28px rgba(190, 89, 133, 0.15);
+}
+
+/* Front */
+.front {
+  background: linear-gradient(
+    135deg,
+    rgba(190, 89, 133, 0.9) 0%,
+    rgba(155, 69, 108, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  gap: 8px;
+}
+
+.heartIcon {
+  font-size: 2.2rem;
+  animation: heartBeat 1.4s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.2); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.12); }
+  56%       { transform: scale(1); }
+}
+
+.frontNum {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.9);
+  margin: 0;
+}
+
+.frontHint {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+/* Back */
+.back {
+  background: linear-gradient(135deg, #fffdf8 0%, #fff0f5 100%);
+  border: 1px solid rgba(190, 89, 133, 0.2);
+  transform: rotateY(180deg);
+  text-align: center;
+}
+
+.backReason {
+  font-family: var(--font-handwriting);
+  font-size: clamp(0.85rem, 1.8vw, 1rem);
+  color: var(--rose-deep);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 18px; }
+  .cardWrapper { height: 160px; }
+}
+
+@media (max-width: 430px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cardWrapper { height: 145px; }
+  .backReason { font-size: 0.78rem; line-height: 1.45; }
+  .frontNum { font-size: 0.9rem; }
+  .frontHint { font-size: 0.6rem; }
+  .heartIcon { font-size: 1.8rem; }
+}
+
+@media (max-width: 375px) {
+  .cardWrapper { height: 135px; }
+  .backReason { font-size: 0.72rem; }
+}

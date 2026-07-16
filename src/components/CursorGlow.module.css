@@ -1,0 +1,74 @@
+.cursorRoot {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.3s ease;
+}
+
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--rose);
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px rgba(190, 89, 133, 0.6);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(
+    circle,
+    rgba(190, 89, 133, 0.25) 0%,
+    rgba(212, 175, 55, 0.1) 50%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  will-change: transform;
+  pointer-events: none;
+  filter: blur(4px);
+}
+
+/* Click sparkle burst */
+.clickSparkle {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.clickSparkle::before,
+.clickSparkle::after {
+  content: '✦';
+  position: absolute;
+  font-size: 1rem;
+  color: var(--rose-light);
+  animation: sparkleOut 0.7s ease-out forwards;
+}
+
+.clickSparkle::before {
+  top: -10px;
+  left: -10px;
+}
+
+.clickSparkle::after {
+  top: 4px;
+  left: 6px;
+  animation-delay: 0.1s;
+  color: var(--gold);
+}
+
+@keyframes sparkleOut {
+  0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+  100% { transform: scale(2.5) rotate(180deg) translate(10px, -15px); opacity: 0; }
+}

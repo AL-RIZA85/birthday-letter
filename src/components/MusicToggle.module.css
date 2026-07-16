@@ -1,0 +1,68 @@
+.btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  color: var(--rose);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.3s var(--ease-bounce), box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 36px rgba(190, 89, 133, 0.3);
+}
+
+.btn.playing {
+  border-color: rgba(190, 89, 133, 0.4);
+  box-shadow: 0 0 20px rgba(190, 89, 133, 0.25), var(--glass-shadow);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+}
+
+/* Animated bars */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.bar {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--rose);
+  animation: barPulse 0.8s ease-in-out infinite alternate;
+}
+
+.bar:nth-child(1) { height: 6px;  animation-delay: 0s; }
+.bar:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+.bar:nth-child(3) { height: 8px;  animation-delay: 0.3s; }
+.bar:nth-child(4) { height: 14px; animation-delay: 0.45s; }
+
+@keyframes barPulse {
+  from { transform: scaleY(0.4); }
+  to   { transform: scaleY(1); }
+}
+
+/* Mobile */
+@media (max-width: 425px) {
+  .btn {
+    bottom: 16px;
+    right: 16px;
+    padding: 8px 12px;
+  }
+}

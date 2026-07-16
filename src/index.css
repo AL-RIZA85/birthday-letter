@@ -1,71 +1,213 @@
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Pixelify+Sans:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Caveat:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
 
+/* ============================================
+   LUXURY DESIGN TOKENS
+   ============================================ */
 :root {
-  font-family: "Pixelify Sans", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
+  /* Colors */
+  --rose:         #BE5985;
+  --rose-deep:    #9b456c;
+  --rose-light:   #d4789f;
+  --rose-pale:    #FFEDFA;
+  --rose-blush:   #ffe0f5;
+  --gold:         #d4af37;
+  --gold-light:   #f0d060;
+  --gold-pale:    #fff8e7;
+  --cream:        #fdf6f0;
+  --ivory:        #fffdf8;
+  --wine:         #6b2040;
+  --midnight:     #1a0a14;
+  --plum:         #3d1a2e;
+  --blush:        rgba(190, 89, 133, 0.08);
 
-  color-scheme: light dark;
-  color: #BE5985;
-  background-color: #FFEDFA;
+  /* Glass */
+  --glass-bg:     rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 8px 32px rgba(190, 89, 133, 0.18);
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  /* Typography */
+  --font-display:     'Cormorant Garamond', serif;
+  --font-script:      'Dancing Script', cursive;
+  --font-handwriting: 'Caveat', cursive;
+  --font-pixel:       'Pixelify Sans', sans-serif;
+
+  /* Spacing */
+  --section-padding: clamp(60px, 10vw, 120px);
+
+  /* Transitions */
+  --ease-silk:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-index layers */
+  --z-base:     1;
+  --z-above:    10;
+  --z-modal:    100;
+  --z-overlay:  200;
+  --z-cursor:   9999;
+}
+
+/* ============================================
+   GLOBAL RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  text-rendering: optimizeLegibility;
+  cursor: none;
+  /* Prevent bounce/overscroll on iOS */
+  overscroll-behavior: none;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--rose-pale);
+  color: var(--rose);
+  font-family: var(--font-pixel);
+  overflow-x: hidden;
+  line-height: 1.6;
+  /* Prevent horizontal bounce on iOS */
+  overscroll-behavior-x: none;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* Hide default cursor globally — only on non-touch devices */
+@media (hover: hover) and (pointer: fine) {
+  * { cursor: none !important; }
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+/* On touch devices restore default cursor */
+@media (hover: none) {
+  * { cursor: auto !important; }
+  button, a, [role="button"] { cursor: pointer !important; }
 }
 
-@media (prefers-color-scheme: light) {
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--rose-pale);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--rose-light), var(--rose-deep));
+  border-radius: 3px;
+}
+
+/* ============================================
+   SELECTION
+   ============================================ */
+::selection {
+  background: rgba(190, 89, 133, 0.25);
+  color: var(--rose-deep);
+}
+
+/* ============================================
+   ANIMATED GRADIENT BACKGROUND (global)
+   ============================================ */
+.luxury-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    #fff0fb 0%,
+    #ffe8f5 20%,
+    #ffd6ee 40%,
+    #fff0e6 60%,
+    #ffeefa 80%,
+    #fff0fb 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.section-wrapper {
+  position: relative;
+  width: 100%;
+  padding: var(--section-padding) 20px;
+  overflow: hidden;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--rose-deep);
+  text-align: center;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+
+.section-subtitle {
+  font-family: var(--font-script);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--rose-light);
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* ============================================
+   BUTTON BASE (luxury override)
+   ============================================ */
+@media (hover: hover) and (pointer: fine) {
+  button { cursor: none !important; }
+}
+
+/* ============================================
+   LINK BASE
+   ============================================ */
+a {
+  color: var(--rose);
+  text-decoration: none;
+}
+
+/* ============================================
+   RESPONSIVE HELPERS
+   ============================================ */
+@media (max-width: 768px) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    --section-padding: 60px;
   }
-  a:hover {
-    color: #747bff;
+}
+
+@media (max-width: 425px) {
+  :root {
+    --section-padding: 40px;
   }
-  button {
-    background-color: #FFEDFA;
-  }
+  html { font-size: 14px; }
+}
+
+@media (max-width: 320px) {
+  html { font-size: 12px; }
 }

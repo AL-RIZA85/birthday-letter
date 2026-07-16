@@ -1,0 +1,33 @@
+.track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(190, 89, 133, 0.12);
+  z-index: 500;
+  pointer-events: none;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--rose-light) 0%,
+    var(--rose) 40%,
+    var(--gold) 80%,
+    var(--gold-light) 100%
+  );
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(190, 89, 133, 0.5);
+}
+
+.heart {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  line-height: 1;
+  transition: left 0.1s linear;
+  filter: drop-shadow(0 0 4px rgba(190, 89, 133, 0.8));
+}

@@ -1,0 +1,226 @@
+.page {
+  position: relative;
+  /* 100dvh = tinggi layar yang benar-benar kelihatan di mobile */
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Kunci: tidak bisa scroll keluar dari page ini */
+  overflow: hidden;
+  padding: 24px 20px;
+}
+
+/* ── Ambient orbs ── */
+.orb1 {
+  position: absolute;
+  width: clamp(300px, 50vw, 600px);
+  height: clamp(300px, 50vw, 600px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 89, 133, 0.18) 0%, transparent 70%);
+  top: -10%;
+  right: -10%;
+  pointer-events: none;
+  animation: orbDrift1 14s ease-in-out infinite alternate;
+  filter: blur(40px);
+}
+
+.orb2 {
+  position: absolute;
+  width: clamp(200px, 40vw, 500px);
+  height: clamp(200px, 40vw, 500px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+  bottom: -8%;
+  left: -8%;
+  pointer-events: none;
+  animation: orbDrift2 18s ease-in-out infinite alternate;
+  filter: blur(50px);
+}
+
+@keyframes orbDrift1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-30px, 30px) scale(1.1); }
+}
+
+@keyframes orbDrift2 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(20px, -40px) scale(1.15); }
+}
+
+/* ── Center stack ── */
+.center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Gunakan gap yang adaptif agar semua muat di layar */
+  gap: clamp(10px, 2.5vh, 20px);
+  max-width: 640px;
+  width: 100%;
+  /* Pastikan tidak overflow keluar layar */
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+}
+
+/* ── Eyebrow ── */
+.eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+  color: var(--rose-light);
+  letter-spacing: 0.12em;
+}
+
+/* ── Typewriter heading ── */
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4.8rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--rose-deep);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-align: center;
+  /* override typewriter default */
+}
+
+.heading :global(.Typewriter__cursor) {
+  color: var(--rose-light);
+  font-weight: 300;
+}
+
+/* ── Gift ── */
+.giftWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Ukuran adaptif terhadap tinggi layar */
+  width: clamp(90px, 18vh, 180px);
+  height: clamp(90px, 18vh, 180px);
+  flex-shrink: 0;
+}
+
+.giftImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px rgba(190, 89, 133, 0.4));
+  animation: giftFloat 4s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%       { transform: translateY(-18px) rotate(2deg); }
+}
+
+/* ── Sparkle ring ── */
+.sparkleRing {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+}
+
+.sparkleItem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: clamp(10px, 2vw, 14px);
+  color: var(--gold);
+  opacity: 0.7;
+  transform-origin: 0 0;
+  animation: sparkleOrbit 6s linear infinite;
+  animation-delay: calc(var(--i) * -0.75s);
+  /* Distribute around circle */
+  --angle: calc(var(--i) / var(--total) * 360deg);
+  --radius: clamp(55px, 10vw, 75px);
+  transform:
+    rotate(var(--angle))
+    translateX(var(--radius))
+    rotate(calc(-1 * var(--angle)));
+}
+
+@keyframes sparkleOrbit {
+  0%   { opacity: 0.2; transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle))) scale(0.7); }
+  50%  { opacity: 1;   transform: rotate(calc(var(--angle) + 180deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--angle) + 180deg))) scale(1.3); }
+  100% { opacity: 0.2; transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--angle) + 360deg))) scale(0.7); }
+}
+
+/* ── Subtitle ── */
+.subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-style: italic;
+  color: var(--rose);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.subtitleSoft {
+  font-size: 0.9em;
+  color: var(--rose-light);
+  font-style: normal;
+  font-family: var(--font-script);
+}
+
+/* ── CTA Button ── */
+.ctaBtn {
+  /* Inherits .btn from App.css, override animation */
+  opacity: 1 !important;
+  animation: none !important;
+  padding: 16px 44px;
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+}
+
+.btnInner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.btnArrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-bounce);
+}
+
+.ctaBtn:hover .btnArrow {
+  transform: translateX(6px);
+}
+
+/* ── Divider ── */
+.divider {
+  font-size: 1rem;
+  letter-spacing: 0.6em;
+  color: var(--rose-light);
+  opacity: 0.5;
+}
+
+/* ── Responsive ── */
+@media (max-width: 430px) {
+  .page   { padding: 16px 16px; }
+  .heading { font-size: 1.75rem; }
+  .ctaBtn  { padding: 12px 24px; font-size: 0.88rem; }
+  .center  { gap: clamp(8px, 2vh, 14px); }
+  .subtitle { font-size: 0.9rem; line-height: 1.5; }
+  .divider { display: none; } /* Sembunyikan divider di HP kecil agar muat */
+}
+
+@media (max-width: 375px) {
+  .heading { font-size: 1.4rem; }
+  .ctaBtn  { padding: 11px 20px; font-size: 0.8rem; }
+  .eyebrow { font-size: 0.75rem; }
+}
+
+/* Layar sangat pendek (landscape atau iPhone SE) */
+@media (max-height: 700px) {
+  .center { gap: clamp(6px, 1.5vh, 12px); }
+  .giftWrap { width: 80px; height: 80px; }
+  .divider { display: none; }
+  .subtitle { display: none; }
+}
